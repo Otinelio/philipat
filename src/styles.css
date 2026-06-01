@@ -1,0 +1,116 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-olive: var(--olive);
+  --color-olive-dark: var(--olive-dark);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-ivory: var(--ivory);
+  --color-ivory-dark: var(--ivory-dark);
+  --color-wood: var(--wood);
+  --color-charcoal: var(--charcoal);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-accent: var(--font-accent);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Brand palette */
+  --olive: oklch(0.5 0.04 140);             /* #4F6B4E */
+  --olive-dark: oklch(0.4 0.045 140);
+  --terracotta: oklch(0.6 0.12 45);         /* #B76E4C */
+  --terracotta-dark: oklch(0.52 0.13 40);
+  --ivory: oklch(0.94 0.025 85);            /* #F3ECDD */
+  --ivory-dark: oklch(0.88 0.03 85);
+  --wood: oklch(0.42 0.05 50);              /* #6A4A3C */
+  --charcoal: oklch(0.27 0.005 0);          /* #2E2E2E */
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-accent: "Dancing Script", cursive;
+
+  /* Semantic mapping */
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: oklch(0.98 0.012 85);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(0.98 0.012 85);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--olive);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--ivory-dark);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--ivory-dark);
+  --muted-foreground: oklch(0.45 0.015 60);
+  --accent: var(--terracotta);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.86 0.025 80);
+  --input: oklch(0.86 0.025 80);
+  --ring: var(--olive);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 500; letter-spacing: -0.01em; }
+}
+
+@layer utilities {
+  .font-heading { font-family: var(--font-heading); }
+  .font-body { font-family: var(--font-body); }
+  .font-accent { font-family: var(--font-accent); }
+  .text-balance { text-wrap: balance; }
+  .bg-olive { background-color: var(--olive); }
+  .text-olive { color: var(--olive); }
+  .bg-terracotta { background-color: var(--terracotta); }
+  .text-terracotta { color: var(--terracotta); }
+  .bg-ivory { background-color: var(--ivory); }
+  .bg-wood { background-color: var(--wood); }
+  .text-charcoal { color: var(--charcoal); }
+  .border-olive { border-color: var(--olive); }
+  .border-terracotta { border-color: var(--terracotta); }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-page-break { page-break-after: always; }
+}

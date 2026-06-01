@@ -1,0 +1,1 @@
+import{p as o}from"./middleware-Djvw55xs.js";import{c as p}from"./react-B3q2yb_E.js";const m=p()(o(r=>({orders:[],addOrder:e=>r(s=>({orders:[e,...s.orders]})),updateStatus:(e,s)=>r(a=>({orders:a.orders.map(d=>d.id===e?{...d,status:s}:d)})),clearAll:()=>r({orders:[]})}),{name:"philipat_orders"}));export{m as u};
